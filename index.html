@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Add/Edit Task</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+   <nav class="navbar">
+  <div class="logo">S.</div>
+  <div class="nav-links">
+    <a class="nav-link" href="dashboard.html">Dashboard</a>
+    <a class="nav-link" href="index.html">Add Task</a>
+    <a class="nav-link" href="completed.html">Completed Task</a>
+  </div>
+</nav>
+
+
+
+    <div class="container">
+      <h1>Add / Edit Task</h1>
+      <form id="taskForm">
+        <input type="text" id="title" placeholder="Title" required />
+        <textarea
+          id="description"
+          placeholder="Description"
+          required
+        ></textarea>
+
+        <!-- Changed from input to select -->
+        <select id="department" required>
+          <option value="" disabled selected>Select Department</option>
+          <option value="Development">Development</option>
+          <option value="Testing">Testing</option>
+          <option value="HR">HR</option>
+          <option value="Account">Account</option>
+        </select>
+
+        <input type="date" id="deadline" required />
+        <button type="submit">Save Task</button>
+      </form>
+    </div>
+
+    <script>
+      const titleInput = document.getElementById("title");
+      const descInput = document.getElementById("description");
+      const deptInput = document.getElementById("department");
+      const deadlineInput = document.getElementById("deadline");
+      const editIndex = localStorage.getItem("editIndex");
+
+      let tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
+
+      if (editIndex !== null) {
+        const task = tasks[editIndex];
+        if (task) {
+          titleInput.value = task.title;
+          descInput.value = task.description;
+          deptInput.value = task.department;
+          deadlineInput.value = task.deadline;
+        }
+      }
+
+      document
+        .getElementById("taskForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const newTask = {
+            title: titleInput.value,
+            description: descInput.value,
+            department: deptInput.value,
+            deadline: deadlineInput.value,
+          };
+
+          if (editIndex !== null) {
+            tasks[editIndex] = newTask;
+            localStorage.removeItem("editIndex");
+          } else {
+            tasks.push(newTask);
+          }
+
+          localStorage.setItem("tasks", JSON.stringify(tasks));
+          window.location.href = "dashboard.html";
+        });
+    </script>
+  </body>
+</html>

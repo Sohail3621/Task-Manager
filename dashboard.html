@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Pending Tasks</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+  <div class="logo">S.</div>
+  <div class="nav-links">
+    <a class="nav-link" href="dashboard.html">Dashboard</a>
+    <a class="nav-link" href="index.html">Add Task</a>
+    <a class="nav-link" href="completed.html">Completed Task</a>
+  </div>
+</nav>
+
+
+    <div class="container">
+      <h1>Pending Tasks Dashboard</h1>
+      <div id="taskList" class="task-list"></div>
+    </div>
+
+    <script>
+      function getTasks() {
+        return JSON.parse(localStorage.getItem("tasks") || "[]");
+      }
+
+      function getCompletedTasks() {
+        return JSON.parse(localStorage.getItem("completedTasks") || "[]");
+      }
+
+      function renderTasks() {
+        const taskList = document.getElementById("taskList");
+        const tasks = getTasks();
+        taskList.innerHTML = "";
+
+        if (tasks.length === 0) {
+          taskList.innerHTML = "<p>No pending tasks.</p>";
+          return;
+        }
+
+        tasks.forEach((task, index) => {
+          const div = document.createElement("div");
+          div.className = "task";
+
+          div.innerHTML = `
+          <h3>${task.title}</h3>
+          <p><strong>Description:</strong> ${task.description}</p>
+          <p><strong>Department:</strong> ${task.department}</p>
+          <p><strong>Deadline:</strong> ${task.deadline}</p>
+          <button onclick="editTask(${index})">Edit</button>
+          <button onclick="deleteTask(${index})">Delete</button>
+          <button onclick="markAsCompleted(${index})">Complete</button>
+        `;
+
+          taskList.appendChild(div);
+        });
+      }
+
+      function editTask(index) {
+        localStorage.setItem("editIndex", index);
+        window.location.href = "task.html";
+      }
+
+      function deleteTask(index) {
+        let tasks = getTasks();
+        tasks.splice(index, 1); // Remove the task at the given index
+        localStorage.setItem("tasks", JSON.stringify(tasks)); // Update localStorage
+        renderTasks(); // Re-render the list
+      }
+
+      function markAsCompleted(index) {
+        let tasks = getTasks();
+        let completedTasks = getCompletedTasks();
+        completedTasks.push(tasks[index]);
+        localStorage.setItem("completedTasks", JSON.stringify(completedTasks));
+        tasks.splice(index, 1);
+        localStorage.setItem("tasks", JSON.stringify(tasks));
+        renderTasks();
+      }
+
+      renderTasks();
+    </script>
+  </body>
+</html>

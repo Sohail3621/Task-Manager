@@ -1,0 +1,240 @@
+body {
+  background: linear-gradient(135deg, #228cd4, #12d6d6);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f2f5;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===================== NAVBAR ===================== */
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #003366;
+  padding: 15px 30px;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(135deg, #00d2ff, #3a47d5);
+  padding: 10px 16px;
+  border-radius: 50%;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  animation: pulseLogo 2s infinite;
+  transition: transform 0.3s ease-in-out;
+  cursor: default;
+}
+
+
+.logo:hover {
+  transform: scale(1.1) rotate(-3deg);
+}
+
+@keyframes pulseLogo {
+  0% {
+    box-shadow: 0 0 0 0 rgba(58, 71, 213, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(58, 71, 213, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(58, 71, 213, 0);
+  }
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+.nav-link {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: white;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s ease;
+}
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #00416a, #0fa3ba);
+  padding: 1rem 2rem;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.nav-links a {
+  text-decoration: none;
+  color: #f0f0f0;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-links a:hover {
+  background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+  transform: scale(1.05);
+  color: #000;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -4px;
+  background-color: white;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+.nav-link:hover {
+  color: #ffd700;
+}
+
+.nav-links a:hover::after {
+  left: 100%;
+}
+
+/* ===================== LAYOUT ===================== */
+
+.container {
+  width: 90%;
+  max-width: 800px;
+  margin: 3rem auto;
+  background: white;
+  padding: 2rem 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+.container:hover {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+h1 {
+  text-align: center;
+  color: #2f3e46;
+  margin-bottom: 1.5rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+
+/* Input & Select */
+input,
+textarea,
+select {
+  padding: 0.9rem;
+  font-size: 1rem;
+  border: 1px solid #ccd6dd;
+  border-radius: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border 0.2s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+select {
+  background-color: white;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+button,
+.button {
+  padding: 0.9rem 1.6rem;
+  background: #007bff;
+  color: white;
+  border: none;
+  text-align: center;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  font-weight: bold;
+  
+}
+
+button:hover,
+.button:hover {
+  
+  transform: translateY(-2px);
+}
+
+
+/* ===================== TASKS ===================== */
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.task {
+  border: 1px solid #ccc;
+  padding: 1rem;
+  border-radius: 6px;
+  background-color: #fafafa;
+}
+
+.task h3 {
+  margin: 0 0 0.5rem 0;
+}
+
+.task p {
+  margin: 0.25rem 0;
+}
+
+.task-actions {
+  margin-top: 0.75rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.task-actions button {
+  background-color: #28a745;
+}
+
+.task-actions button:hover {
+  background-color: #218838;
+}
+
+.task-actions .edit-btn {
+  background-color: #ffc107;
+}
+
+.task-actions .edit-btn:hover {
+  background-color: #e0a800;
+}
+
+.task-actions .delete-btn {
+  background-color: #dc3545;
+}
+
+.task-actions .delete-btn:hover {
+  background-color: #c82333;
+}

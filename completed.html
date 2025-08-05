@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Completed Tasks</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <nav class="navbar">
+  <div class="logo">S.</div>
+  <div class="nav-links">
+    <a class="nav-link" href="dashboard.html">Dashboard</a>
+    <a class="nav-link" href="index.html">Add Task</a>
+    <a class="nav-link" href="completed.html">Completed Task</a>
+  </div>
+</nav>
+
+
+
+  <div class="container">
+    <h1>Completed Tasks</h1>
+    <div id="completedList" class="task-list"></div>
+  </div>
+
+  <script>
+    function renderCompletedTasks() {
+      const completedList = document.getElementById("completedList");
+      const tasks = JSON.parse(localStorage.getItem("completedTasks") || "[]");
+      completedList.innerHTML = "";
+
+      if (tasks.length === 0) {
+        completedList.innerHTML = "<p>No completed tasks.</p>";
+        return;
+      }
+
+      tasks.forEach((task) => {
+        const div = document.createElement("div");
+        div.className = "task";
+
+        div.innerHTML = `
+          <h3>${task.title}</h3>
+          <p><strong>Description:</strong> ${task.description}</p>
+          <p><strong>Department:</strong> ${task.department}</p>
+          <p><strong>Deadline:</strong> ${task.deadline}</p>
+        `;
+
+        completedList.appendChild(div);
+      });
+    }
+
+    renderCompletedTasks();
+  </script>
+</body>
+</html>
